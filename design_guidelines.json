@@ -1,0 +1,158 @@
+{
+  "project_name": "Noble Beauty Protein Landing Page",
+  "theme_and_archetype": {
+    "theme": "Light",
+    "archetype": "Archetype 1 (Organic & Earthy) blended with Archetype 5 (Luxury)",
+    "description": "A premium, Apple/Sephora-level DTC beauty and wellness e-commerce landing page."
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Cormorant Garamond, serif",
+      "body": "Manrope, sans-serif",
+      "accent": "Manrope, sans-serif"
+    },
+    "hierarchy": {
+      "h1": "text-5xl md:text-6xl lg:text-7xl tracking-tight font-light text-[#1B1B1B]",
+      "h2": "text-3xl md:text-4xl tracking-tight font-light text-[#1B1B1B]",
+      "h3": "text-xl md:text-2xl font-normal text-[#1B1B1B]",
+      "body": "text-base md:text-lg leading-relaxed text-[#1B1B1B]/80",
+      "eyebrow": "text-xs md:text-sm uppercase tracking-[0.2em] font-semibold text-[#C8A876]"
+    },
+    "rules": [
+      "Use Cormorant Garamond for all display headlines.",
+      "Never use Inter or generic sans for headings.",
+      "Use small caps / uppercase with wide tracking for overlines and eyebrow labels like 'BEAUTY FROM WITHIN'."
+    ]
+  },
+  "colors": {
+    "background": {
+      "primary": "#F6F1EA",
+      "secondary": "#FFFFFF",
+      "accent": "#B79ED6"
+    },
+    "text": {
+      "primary": "#1B1B1B",
+      "secondary": "#1B1B1B80",
+      "inverse": "#F6F1EA",
+      "lavender": "#8F72C0"
+    },
+    "accent": {
+      "lavender_light": "#B79ED6",
+      "lavender_dark": "#8F72C0",
+      "gold": "#C8A876"
+    },
+    "rules": [
+      "Avoid generic purple-white gradient walls. Use solid cream backgrounds with thin gold hairlines and photographic warmth.",
+      "Highlight select words in the main headline with the lavender_dark color.",
+      "Use champagne gold for micro-lines, dividers, and small badges."
+    ]
+  },
+  "layout_and_spacing": {
+    "philosophy": "Generous negative space, floating elements, asymmetrical balance. Apple/Sephora aesthetic.",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "spacing_scale": "py-16 md:py-24 lg:py-32 for section breathing room",
+    "rules": [
+      "Sections must be separated by thin gold rules (border-[#C8A876]/30) or soft negative space.",
+      "Avoid harsh borders. Use 1px champagne gold hairlines for borders if needed.",
+      "Do not use generic Shadcn cards with thick borders or heavy shadows. Use flat, borderless, or minimal-hairline containers."
+    ]
+  },
+  "components_and_sections": {
+    "nav": {
+      "style": "Sticky, luxe glassmorphism (backdrop-blur-xl bg-[#F6F1EA]/80) or solid. z-50.",
+      "layout": "Brand mark left, links center, account/search/cart right."
+    },
+    "hero": {
+      "layout": "Asymmetrical split or floating Bento. Headline ('Elevate Your Beauty Ritual') with part black, part lavender.",
+      "elements": [
+        "Headline, Subheadline",
+        "3 stat pills (24g protein, 10g collagen, low sugar)",
+        "CTA buttons: 'Shop Now' (Pill shape, dark espresso bg) + 'Learn More' (ghost)",
+        "Imagery: Woman drinking shake, floating product pouch."
+      ]
+    },
+    "benefits_ribbon": {
+      "style": "Full width soft lilac band (bg-[#B79ED6]).",
+      "elements": "4 icon benefits: Glowing Skin, Lean Muscle, Low Sugar, Easy to Mix. Espresso text."
+    },
+    "detailed_benefits": {
+      "title": "Nourish. Strengthen. Glow.",
+      "layout": "Icon list of benefits alongside a large lifestyle/product image.",
+      "items": [
+        "Supports Collagen Production",
+        "Strength & Recovery",
+        "Hair & Nail Support"
+      ]
+    },
+    "ingredients_strip": {
+      "title": "Why it works",
+      "style": "Clean, grid-based, focusing on natural ingredients. Deep espresso or cream background depending on contrast rhythm."
+    },
+    "testimonials": {
+      "style": "Real names, soft avatar circles, 5-star ratings (gold). Minimalist quotes."
+    },
+    "faq": {
+      "style": "Clean accordion, thin gold separators."
+    },
+    "email_signup": {
+      "title": "Join the Ritual",
+      "style": "Minimalist input field, dark pill button."
+    }
+  },
+  "interactive_and_motion": {
+    "buttons": "Pill-shaped (rounded-full). Dark espresso background (#1B1B1B) with cream text (#F6F1EA) for primary. Hover: opacity-90 or slight lift.",
+    "animations": "Silky micro-animations. Staggered fade-ins (opacity 0 to 1, y: 20 to 0) for lists.",
+    "hover_states": "Text links should have a subtle gold or lavender underline on hover."
+  },
+  "media": {
+    "image_urls": {
+      "hero_portrait": {
+        "url": "https://images.unsplash.com/photo-1591089398845-0dbbbdba1f75?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGRyaW5raW5nJTIwc21vb3RoaWUlMjBsaWZlc3R5bGUlMjBhZXN0aGV0aWN8ZW58MHx8fHwxNzgyOTMzNTk4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Woman drinking a healthy shake/smoothie, lifestyle aesthetic."
+      },
+      "hero_lifestyle": {
+        "url": "https://images.unsplash.com/photo-1533477345689-a928ef78147d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwzfHx3b21hbiUyMGRyaW5raW5nJTIwc21vb3RoaWUlMjBsaWZlc3R5bGUlMjBhZXN0aGV0aWN8ZW58MHx8fHwxNzgyOTMzNTk4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Secondary hero lifestyle shot, elegant sipping."
+      },
+      "product_pouch": {
+        "url": "https://images.unsplash.com/photo-1693996045300-521e9d08cabc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwyfHxwcm90ZWluJTIwcG93ZGVyJTIwcGFja2FnaW5nfGVufDB8fHx8MTc4MjkzMzYxNHww&ixlib=rb-4.1.0&q=85",
+        "description": "Clean protein powder packaging representation."
+      },
+      "benefits_lifestyle": {
+        "url": "https://images.unsplash.com/photo-1556557753-4d7eb13e06c4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxsYXZlbmRlciUyMGNyZWFtJTIwYWVzdGhldGljJTIwYmFja2dyb3VuZCUyMGZsYXRsYXl8ZW58MHx8fHwxNzgyOTMzNTk3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Purple/lavender florals for aesthetic background."
+      },
+      "testimonial_1": {
+        "url": "https://images.unsplash.com/photo-1636393915605-359f65e81082?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwzfHxiZWF1dGlmdWwlMjB3b21hbiUyMHBvcnRyYWl0JTIwbmF0dXJhbCUyMG1ha2V1cCUyMHNtaWxpbmd8ZW58MHx8fHwxNzgyOTMzNTk4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Testimonial portrait 1."
+      },
+      "testimonial_2": {
+        "url": "https://images.unsplash.com/photo-1562337404-3044c84ac061?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxiZWF1dGlmdWwlMjB3b21hbiUyMHBvcnRyYWl0JTIwbmF0dXJhbCUyMG1ha2V1cCUyMHNtaWxpbmd8ZW58MHx8fHwxNzgyOTMzNTk4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Testimonial portrait 2."
+      },
+      "testimonial_3": {
+        "url": "https://images.unsplash.com/photo-1567516364473-233c4b6fcfbe?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwyfHxiZWF1dGlmdWwlMjB3b21hbiUyMHBvcnRyYWl0JTIwbmF0dXJhbCUyMG1ha2V1cCUyMHNtaWxpbmd8ZW58MHx8fHwxNzgyOTMzNTk4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Testimonial portrait 3."
+      }
+    },
+    "rules": [
+      "Use the provided image URLs exactly as specified.",
+      "Never use placeholder text or dummy image URLs.",
+      "Ensure images are styled with soft rounded corners (rounded-lg or rounded-2xl) where appropriate to match the elegant aesthetic, except for full-bleed backgrounds."
+    ]
+  },
+  "testing": {
+    "requirements": [
+      "All interactive elements MUST include a data-testid attribute.",
+      "Use kebab-case, role-based names (e.g., data-testid='hero-shop-now-button', data-testid='faq-accordion-item-1')."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Build the UI in React (.jsx or .js) using Tailwind CSS and the specified styling approach.",
+    "Implement the 'Noble' brand name in a prominent serif logo text.",
+    "Ensure the hero headline uses a dual-color approach: e.g., 'Elevate Your' (espresso) and 'Beauty Ritual' (lavender).",
+    "Use Lucide-react for icons (e.g., sparkle, leaf, check, star).",
+    "Keep backgrounds mostly cream/ivory (#F6F1EA) with intentional lilac (#B79ED6 to #8F72C0) accents and champagne gold (#C8A876) micro-lines.",
+    "Do NOT use thick borders, heavy drop shadows, or generic SaaS 'Inter' font looks. Keep it elegant and editorial."
+  ]
+}
