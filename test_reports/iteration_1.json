@@ -1,0 +1,33 @@
+{
+  "summary": "First-finish smoke tests for Noble landing page. Backend: all 5 endpoints pass (health returns sheets_configured=false, subscribe valid/dup/invalid all correct, count=2 after signups). Frontend: nav, hero, benefits ribbon (4), detailed benefits (4), ingredients (6), testimonials (3), footer, and FAQ accordion all render. Shop-now and Learn-more scroll correctly. Valid signup posts to /api/subscribe and shows success toast, button becomes 'Joined'. Invalid email is blocked (no API call) via HTML5 native validation rather than a custom sonner error toast.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/health -> 200, {status:ok, sheets_configured:false}",
+    "POST /api/subscribe valid -> 200, {ok:true, forwarded_to_sheet:false}",
+    "POST /api/subscribe duplicate -> 200, no duplicate, ok:true",
+    "POST /api/subscribe invalid -> 422 (Pydantic EmailStr)",
+    "GET /api/subscribers/count -> {count:2} after signups",
+    "Landing loads, NOBLE brand + all 5 nav links visible",
+    "Hero: 'Elevate Your Beauty Ritual' headline, 'Beauty · Strength · Confidence' eyebrow, both CTA buttons",
+    "hero-shop-now-button smooth-scrolls to #signup",
+    "hero-learn-more-button smooth-scrolls to #benefits",
+    "Benefits ribbon: 4 items | Detailed benefits: 4 | Ingredients: 6 | Testimonials: 3",
+    "FAQ: aria-expanded toggles as single-open accordion (Q0 closes when Q1 opens)",
+    "Valid email signup: axios POST /api/subscribe fired, success toast shown, button->'Joined', input disabled",
+    "Footer visible with NOBLE brand + Shop/Learn/Support columns"
+  ],
+  "failed": [
+    {
+      "area": "Frontend: EmailSignup invalid email UX",
+      "issue": "Invalid email is blocked by browser's native HTML5 validation tooltip (e.g., 'Please include an @') instead of the sonner error toast promised in the spec. API is not called (behaviorally safe), but no custom toast appears.",
+      "evidence": "sonner_toast container was empty after submitting 'bad-email'; screenshot shows native browser validation bubble; input type is likely 'email' with required attribute, causing form to short-circuit before the onSubmit handler runs its custom validation.",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "Optional: In EmailSignup.jsx, either change input type to 'text' (and rely on the JS regex + sonner toast) or call e.preventDefault + manual validation on submit so the sonner error toast is consistently shown for invalid emails."
+  ],
+  "success_rate": {"backend": "100%", "frontend": "95%"},
+  "retest_needed": false,
+  "full_testing_deferred": true
+}
