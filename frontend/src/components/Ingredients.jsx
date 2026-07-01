@@ -1,4 +1,5 @@
-import { INGREDIENTS } from "@/data/content";
+import { Check, X } from "lucide-react";
+import { INGREDIENTS, COMPARISON } from "@/data/content";
 import useReveal from "@/hooks/useReveal";
 
 export default function Ingredients() {
@@ -53,7 +54,98 @@ export default function Ingredients() {
             </div>
           ))}
         </div>
+
+        {/* Comparison table */}
+        <div
+          data-testid="comparison-table"
+          className="reveal mt-20 md:mt-28"
+        >
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3">
+              <span className="eyebrow" style={{ color: "#C8A876" }}>
+                Compare
+              </span>
+              <span className="h-px w-10 bg-[#C8A876]/60" />
+            </div>
+            <h3 className="font-display text-[30px] md:text-[42px] leading-[1.08] mt-5">
+              Noble vs. <span className="italic text-[#B79ED6]">typical protein.</span>
+            </h3>
+            <p className="mt-4 text-[14px] leading-[1.7] text-[#F6F1EA]/65 max-w-lg">
+              We built Noble to be the beauty-forward protein we couldn't find on the
+              shelf. Here's how we compare.
+            </p>
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-2xl border border-[#C8A876]/25">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="bg-[#F6F1EA]/[0.04]">
+                  <th className="py-4 md:py-5 px-4 md:px-8 text-[11px] tracking-[0.24em] uppercase text-[#F6F1EA]/55 font-medium">
+                    Feature
+                  </th>
+                  <th
+                    data-testid="comparison-col-noble"
+                    className="py-4 md:py-5 px-3 md:px-6 text-center text-[11px] tracking-[0.24em] uppercase text-[#B79ED6] font-semibold whitespace-nowrap"
+                  >
+                    {COMPARISON.columns[0]}
+                  </th>
+                  <th
+                    data-testid="comparison-col-other"
+                    className="py-4 md:py-5 px-3 md:px-6 text-center text-[11px] tracking-[0.24em] uppercase text-[#F6F1EA]/55 font-medium whitespace-nowrap"
+                  >
+                    {COMPARISON.columns[1]}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON.rows.map((r, i) => (
+                  <tr
+                    key={r.label}
+                    data-testid={`comparison-row-${i}`}
+                    className="border-t border-[#C8A876]/15"
+                  >
+                    <td className="py-4 md:py-5 px-4 md:px-8 text-[13px] md:text-[14px] text-[#F6F1EA]/90">
+                      {r.label}
+                    </td>
+                    <td className="py-4 md:py-5 px-3 md:px-6 text-center">
+                      <CompCell value={r.noble} highlight />
+                    </td>
+                    <td className="py-4 md:py-5 px-3 md:px-6 text-center">
+                      <CompCell value={r.other} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
+  );
+}
+
+function CompCell({ value, highlight = false }) {
+  if (value === true) {
+    return (
+      <span
+        className={`inline-flex items-center justify-center w-8 h-8 rounded-full ${
+          highlight ? "bg-[#B79ED6]/20 text-[#B79ED6]" : "bg-[#F6F1EA]/10 text-[#F6F1EA]/70"
+        }`}
+      >
+        <Check size={16} strokeWidth={2.2} />
+      </span>
+    );
+  }
+  if (value === false) {
+    return (
+      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#F6F1EA]/[0.06] text-[#F6F1EA]/35">
+        <X size={16} strokeWidth={2} />
+      </span>
+    );
+  }
+  return (
+    <span className="text-[11px] tracking-[0.22em] uppercase text-[#F6F1EA]/50">
+      {value}
+    </span>
   );
 }

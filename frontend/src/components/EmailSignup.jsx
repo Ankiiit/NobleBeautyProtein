@@ -23,8 +23,8 @@ export default function EmailSignup() {
     try {
       await axios.post(`${API}/subscribe`, { email, source: "landing_page" });
       setSuccess(true);
-      toast.success("You're on the list.", {
-        description: "Welcome to the Noble ritual. Check your inbox soon.",
+      toast.success("You're on the list — 15% off is on its way.", {
+        description: "Check your inbox for your welcome code and free Glow Guide.",
       });
     } catch (err) {
       const detail = err?.response?.data?.detail;
@@ -58,22 +58,44 @@ export default function EmailSignup() {
           className="reveal font-display text-[44px] md:text-[62px] leading-[1.05] mt-6 text-[#1B1B1B]"
           style={{ transitionDelay: "80ms" }}
         >
-          Be the first to <span className="italic text-[#8F72C0]">glow.</span>
+          Get <span className="italic text-[#8F72C0]">15% off</span> + our free Glow Guide.
         </h2>
 
         <p
-          className="reveal mt-6 max-w-lg mx-auto text-[15px] leading-[1.75] text-[#1B1B1B]/70"
+          className="reveal mt-6 max-w-xl mx-auto text-[15px] leading-[1.75] text-[#1B1B1B]/70"
           style={{ transitionDelay: "140ms" }}
         >
-          Get early access, quiet drops and rituals crafted by our nutritionists.
-          Join 12,000+ women elevating their beauty ritual with Noble.
+          Reserve your first bottle at launch and we'll email you an exclusive
+          15% welcome code + our 12-page Glow Guide — rituals, recipes and
+          science, curated by our nutritionists.
         </p>
+
+        {/* Incentive chips */}
+        <div
+          data-testid="signup-perks"
+          className="reveal mt-8 flex flex-wrap items-center justify-center gap-2.5"
+          style={{ transitionDelay: "180ms" }}
+        >
+          {[
+            "15% welcome code",
+            "Free Glow Guide (PDF)",
+            "Early launch access",
+            "No spam",
+          ].map((p) => (
+            <span
+              key={p}
+              className="px-3.5 py-1.5 rounded-full bg-white/80 border border-[#C8A876]/40 text-[11px] tracking-[0.16em] uppercase text-[#1B1B1B]/75"
+            >
+              {p}
+            </span>
+          ))}
+        </div>
 
         <form
           data-testid="signup-form"
           onSubmit={submit}
           className="reveal mt-10 max-w-xl mx-auto"
-          style={{ transitionDelay: "200ms" }}
+          style={{ transitionDelay: "220ms" }}
         >
           <div className="flex flex-col sm:flex-row items-stretch gap-3 sm:gap-2 bg-white/80 backdrop-blur-sm border border-[#C8A876]/40 rounded-full p-2 sm:pl-6">
             <input
@@ -96,13 +118,13 @@ export default function EmailSignup() {
               {success ? (
                 <>
                   <Check size={14} strokeWidth={2} />
-                  Joined
+                  Code sent
                 </>
               ) : loading ? (
                 "Sending…"
               ) : (
                 <>
-                  Notify Me <ArrowRight size={14} strokeWidth={1.6} />
+                  Claim 15% Off <ArrowRight size={14} strokeWidth={1.6} />
                 </>
               )}
             </button>

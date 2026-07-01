@@ -1,0 +1,31 @@
+{
+  "summary": "Iteration 2 CRO changes fully verified. Backend: 7/7 pytest cases pass (health, valid subscribe, exit_intent source, invalid email 422, missing email 422, idempotent duplicate, subscribers count). Frontend: 32/32 Playwright checks pass covering hero social-proof, renamed hero CTA (Join the Waitlist — 15% Off), scroll-to-signup, new signup title/perks/CTA copy, POST /api/subscribe integration (source=landing_page), 'Code sent' state + sonner toast, comparison table (both columns + 8 rows), DetailedBenefits product-pouch image alt, mobile-sticky-cta hidden on desktop & at scrollY=0 and visible after >520 with working scroll-to-#signup, exit-intent modal trigger via mouseout(clientY=0), exit_intent submit POST (source=exit_intent), close persists localStorage key 'noble_exit_intent_seen_v1' and modal is suppressed on reload.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_subscribe_api.py",
+    "/app/test_reports/pytest/iter2_backend.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "EmailSignup.jsx still uses input type='email' + required, so invalid entries are caught by native HTML5 validation instead of the sonner error toast in the onSubmit handler (carry-over from iteration_1, LOW priority).",
+    "ExitIntentModal handler check `e.relatedTarget || e.toElement` uses the non-standard `e.toElement` property (deprecated); works in Chromium but is fragile in Firefox. Consider using only `relatedTarget`.",
+    "Both EmailSignup and ExitIntentModal duplicate the same subscribe() logic and EMAIL_RE — could be extracted to a shared hook (useSubscribe) to keep behavior consistent across future entry points."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_subscribe_api.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Added 3 disposable subscribers to MongoDB via API during tests (test_*@example.com, t1_landing_*@example.com, t1_exit_*@example.com). No cleanup needed — these are test-prefixed and non-blocking.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Iteration 2 CRO changes are fully validated. Backend regression covered via /app/backend/tests/test_subscribe_api.py (pytest). All new data-testids from this iteration render correctly: hero-social-proof, signup-perks, comparison-table, comparison-col-noble/other, comparison-row-0..7, mobile-sticky-cta[-button], exit-intent-modal/close/email/submit/backdrop/dismiss. To retrigger exit-intent programmatically in a fresh session: (a) localStorage.removeItem('noble_exit_intent_seen_v1'), (b) reload, (c) dispatch MouseEvent('mouseout',{clientY:0,bubbles:true}) with relatedTarget=null. Storage key persists a numeric timestamp (7-day TTL).",
+  "rca of the issue": "N/A — no regressions or new bugs found in iteration 2."
+}

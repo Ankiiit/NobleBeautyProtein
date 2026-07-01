@@ -5,11 +5,11 @@ export const BRAND = {
 
 export const IMAGES = {
   heroPortrait:
-    "https://images.unsplash.com/photo-1591089398845-0dbbbdba1f75?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGRyaW5raW5nJTIwc21vb3RoaWUlMjBsaWZlc3R5bGUlMjBhZXN0aGV0aWN8ZW58MHx8fHwxNzgyOTMzNTk4fDA&ixlib=rb-4.1.0&q=85",
+    "https://customer-assets.emergentagent.com/job_glow-protein-premium/artifacts/f1134uyp_Product%20trying.png",
   heroLifestyle:
-    "https://images.unsplash.com/photo-1533477345689-a928ef78147d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwzfHx3b21hbiUyMGRyaW5raW5nJTIwc21vb3RoaWUlMjBsaWZlc3R5bGUlMjBhZXN0aGV0aWN8ZW58MHx8fHwxNzgyOTMzNTk4fDA&ixlib=rb-4.1.0&q=85",
+    "https://customer-assets.emergentagent.com/job_glow-protein-premium/artifacts/f1134uyp_Product%20trying.png",
   productPouch:
-    "https://images.unsplash.com/photo-1693996045300-521e9d08cabc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwyfHxwcm90ZWluJTIwcG93ZGVyJTIwcGFja2FnaW5nfGVufDB8fHx8MTc4MjkzMzYxNHww&ixlib=rb-4.1.0&q=85",
+    "https://customer-assets.emergentagent.com/job_glow-protein-premium/artifacts/y9p7nbi7_NoblenutritionBeautyProtein.png",
   benefitsLifestyle:
     "https://images.unsplash.com/photo-1556557753-4d7eb13e06c4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxsYXZlbmRlciUyMGNyZWFtJTIwYWVzdGhldGljJTIwYmFja2dyb3VuZCUyMGZsYXRsYXl8ZW58MHx8fHwxNzgyOTMzNTk3fDA&ixlib=rb-4.1.0&q=85",
   t1: "https://images.unsplash.com/photo-1636393915605-359f65e81082?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwzfHxiZWF1dGlmdWwlMjB3b21hbiUyMHBvcnRyYWl0JTIwbmF0dXJhbCUyMG1ha2V1cCUyMHNtaWxpbmd8ZW58MHx8fHwxNzgyOTMzNTk4fDA&ixlib=rb-4.1.0&q=85",
@@ -51,6 +51,20 @@ export const INGREDIENTS = [
   { name: "Stevia Leaf", note: "no refined sugar" },
   { name: "Digestive Enzymes", note: "gentle absorption" },
 ];
+
+export const COMPARISON = {
+  columns: ["Noble Beauty Protein", "Typical Protein Powder"],
+  rows: [
+    { label: "Hydrolysed collagen (10g)", noble: true, other: false },
+    { label: "Grass-fed whey isolate", noble: true, other: "sometimes" },
+    { label: "Biotin + Vitamin C for skin, hair & nails", noble: true, other: false },
+    { label: "No artificial sweeteners", noble: true, other: false },
+    { label: "No soy, gluten or gums", noble: true, other: false },
+    { label: "Digestive enzymes — no bloat", noble: true, other: false },
+    { label: "Third-party lab tested", noble: true, other: "sometimes" },
+    { label: "Formulated for women", noble: true, other: false },
+  ],
+};
 
 export const TESTIMONIALS = [
   {

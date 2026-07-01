@@ -70,22 +70,24 @@ export default function DetailedBenefits() {
           <div className="reveal relative aspect-[4/5] md:aspect-[5/6] rounded-[28px] overflow-hidden bg-[#EDE6DB]">
             <img
               src={IMAGES.productPouch}
-              alt="Noble Beauty Protein pouch"
+              alt="Noble Beauty Protein — Chocolate 500g pouch"
               className="w-full h-full object-cover"
               loading="lazy"
             />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/15 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-[#F6F1EA]">
-              <div>
-                <div className="text-[10px] tracking-[0.32em] uppercase opacity-90">
-                  Chocolate · 400g
-                </div>
-                <div className="font-display text-[28px] md:text-[34px] leading-none mt-1">
-                  Noble
-                </div>
+            {/* Gold hairline corner decoration */}
+            <div className="absolute top-6 left-6 w-16 h-[1px] bg-[#C8A876]/70" />
+            <div className="absolute top-6 left-6 w-[1px] h-16 bg-[#C8A876]/70" />
+            {/* Product caption pill */}
+            <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+              <div className="px-4 py-2 rounded-full bg-[#F6F1EA]/90 backdrop-blur-sm border border-[#C8A876]/40">
+                <span className="text-[10px] tracking-[0.28em] uppercase text-[#1B1B1B]">
+                  Chocolate · 500g
+                </span>
               </div>
-              <div className="text-[11px] tracking-[0.28em] uppercase opacity-90">
-                30 servings
+              <div className="px-4 py-2 rounded-full bg-[#F6F1EA]/90 backdrop-blur-sm border border-[#C8A876]/40">
+                <span className="text-[10px] tracking-[0.28em] uppercase text-[#1B1B1B]">
+                  30 servings
+                </span>
               </div>
             </div>
           </div>

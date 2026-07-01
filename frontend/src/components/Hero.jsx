@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import useReveal from "@/hooks/useReveal";
 import { IMAGES } from "@/data/content";
 
@@ -31,17 +31,47 @@ export default function Hero() {
             className="reveal font-display text-[54px] leading-[1.02] md:text-[76px] md:leading-[1.02] lg:text-[92px] mt-8 tracking-[-0.01em]"
             style={{ transitionDelay: "80ms" }}
           >
-            <span className="text-[#1B1B1B] italic-serif">Elevate Your</span>
+            <span className="text-[#1B1B1B]">Elevate Your</span>
             <br />
             <span className="text-[#8F72C0] italic">Beauty Ritual</span>
           </h1>
 
           <span className="gold-underline reveal" style={{ transitionDelay: "160ms" }} />
 
+          {/* Social proof line — above the fold */}
+          <div
+            data-testid="hero-social-proof"
+            className="reveal mt-7 flex items-center gap-3"
+            style={{ transitionDelay: "200ms" }}
+          >
+            <div className="flex -space-x-2">
+              {["t1", "t2", "t3"].map((k) => (
+                <img
+                  key={k}
+                  src={IMAGES[k]}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-8 h-8 rounded-full border-2 border-[#F6F1EA] object-cover"
+                  loading="lazy"
+                />
+              ))}
+            </div>
+            <div className="flex items-center gap-1.5">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} size={13} className="fill-[#C8A876] text-[#C8A876]" strokeWidth={0} />
+              ))}
+            </div>
+            <span className="text-[12px] tracking-[0.06em] text-[#1B1B1B]/75">
+              <span className="font-semibold text-[#1B1B1B]">4.9</span>
+              <span className="mx-1.5 text-[#1B1B1B]/40">·</span>
+              Loved by <span className="font-semibold text-[#1B1B1B]">12,000+</span> women
+            </span>
+          </div>
+
           <p
             data-testid="hero-sub"
-            className="reveal mt-8 max-w-md text-[15px] md:text-[16px] leading-[1.7] text-[#1B1B1B]/70"
-            style={{ transitionDelay: "220ms" }}
+            className="reveal mt-7 max-w-md text-[15px] md:text-[16px] leading-[1.7] text-[#1B1B1B]/70"
+            style={{ transitionDelay: "260ms" }}
           >
             A premium collagen + whey protein blend designed to support glowing skin,
             lean muscle and overall wellbeing — crafted for the woman who wants both
@@ -52,7 +82,7 @@ export default function Hero() {
           <div
             data-testid="hero-stats"
             className="reveal mt-10 flex items-center gap-6 md:gap-9"
-            style={{ transitionDelay: "300ms" }}
+            style={{ transitionDelay: "320ms" }}
           >
             <Stat value="24g" label="Protein" />
             <div className="stat-divider" />
@@ -61,9 +91,9 @@ export default function Hero() {
             <Stat value="Low" label="Sugar" />
           </div>
 
-          {/* CTAs */}
+          {/* CTAs — renamed for honesty (product is not yet purchasable, only waitlist) */}
           <div
-            className="reveal mt-10 flex items-center gap-8"
+            className="reveal mt-10 flex flex-wrap items-center gap-6 md:gap-8"
             style={{ transitionDelay: "380ms" }}
           >
             <button
@@ -71,7 +101,7 @@ export default function Hero() {
               onClick={() => scrollTo("signup")}
               className="btn-pill lavender"
             >
-              Shop Now
+              Join the Waitlist — 15% Off
             </button>
             <button
               data-testid="hero-learn-more-button"
@@ -84,7 +114,7 @@ export default function Hero() {
 
           {/* Trust row */}
           <div
-            className="reveal mt-14 flex items-center gap-6 text-[11px] uppercase tracking-[0.28em] text-[#1B1B1B]/50"
+            className="reveal mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.28em] text-[#1B1B1B]/50"
             style={{ transitionDelay: "440ms" }}
           >
             <span>Gluten-free</span>
@@ -95,23 +125,15 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* RIGHT — imagery collage */}
+        {/* RIGHT — imagery (new hero image already contains the product pouch) */}
         <div className="lg:col-span-6 relative">
           <div className="relative aspect-[4/5] md:aspect-[5/6] rounded-[28px] overflow-hidden bg-[#EDE6DB] reveal">
             <img
               src={IMAGES.heroPortrait}
-              alt="Woman enjoying Noble protein"
+              alt="Woman enjoying Noble Beauty Protein"
               className="w-full h-full object-cover"
               loading="eager"
             />
-            {/* Product pouch overlay */}
-            <div className="absolute -bottom-8 -left-8 md:-bottom-10 md:-left-10 w-40 md:w-56 aspect-[4/5] rounded-[20px] overflow-hidden shadow-[0_20px_60px_-20px_rgba(143,114,192,0.55)] rotate-[-4deg] bg-[#B79ED6]">
-              <img
-                src={IMAGES.productPouch}
-                alt="Noble protein pouch"
-                className="w-full h-full object-cover"
-              />
-            </div>
             {/* Gold hairline decoration */}
             <div className="absolute top-6 right-6 w-16 h-[1px] bg-[#C8A876]/70" />
             <div className="absolute top-6 right-6 w-[1px] h-16 bg-[#C8A876]/70" />

@@ -7,10 +7,15 @@ import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import EmailSignup from "@/components/EmailSignup";
 import Footer from "@/components/Footer";
+import StickyCta from "@/components/StickyCta";
+import ExitIntentModal from "@/components/ExitIntentModal";
 
 export default function Landing() {
   return (
-    <main data-testid="landing-page" className="bg-[#F6F1EA] text-[#1B1B1B] font-body">
+    <main
+      data-testid="landing-page"
+      className="bg-[#F6F1EA] text-[#1B1B1B] font-body pb-24 md:pb-0"
+    >
       <Nav />
       <Hero />
       <BenefitsRibbon />
@@ -20,6 +25,8 @@ export default function Landing() {
       <Faq />
       <EmailSignup />
       <Footer />
+      <StickyCta />
+      <ExitIntentModal />
     </main>
   );
 }
