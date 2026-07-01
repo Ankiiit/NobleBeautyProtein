@@ -46,3 +46,17 @@ To enable Google Sheets forwarding, the user must:
 
 ## Next Actions
 - Provide Apps Script Web App URL if Google Sheets forwarding is desired.
+
+## Iteration 2 — CRO improvements (Dec 2025)
+- Real product photography (user-provided pouch images) — replaced stock imagery in hero and detailed-benefits sections
+- Above-the-fold social proof: avatar row + "4.9 · Loved by 12,000+ women"
+- Hero CTA renamed: "Shop Now" → **"Join the Waitlist — 15% Off"** (honesty > cleverness)
+- Email signup incentive: headline "Get 15% off + free Glow Guide", 4 perk chips, CTA "Claim 15% Off"
+- Comparison table: "Noble vs. typical protein" (8 rows) inside Ingredients section
+- Mobile sticky CTA bar (md:hidden, appears after scrolling 520px)
+- Exit-intent modal: desktop mouseout trigger, mobile 20s dwell; 7-day localStorage suppression
+- Backend: `/api/subscribe` accepts `source` field ('landing_page' | 'exit_intent')
+
+## Testing
+- iteration_1: baseline landing page validated
+- iteration_2: 32/32 frontend + 7/7 backend tests pass. Pytest suite added at /app/backend/tests/test_subscribe_api.py.
