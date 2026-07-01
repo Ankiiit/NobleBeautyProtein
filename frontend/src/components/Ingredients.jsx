@@ -56,11 +56,8 @@ export default function Ingredients() {
         </div>
 
         {/* Comparison table */}
-        <div
-          data-testid="comparison-table"
-          className="reveal mt-20 md:mt-28"
-        >
-          <div className="max-w-2xl">
+        <div data-testid="comparison-table" className="mt-12 md:mt-16">
+          <div className="max-w-2xl reveal">
             <div className="flex items-center gap-3">
               <span className="eyebrow" style={{ color: "#C8A876" }}>
                 Compare
@@ -71,12 +68,12 @@ export default function Ingredients() {
               Noble vs. <span className="italic text-[#B79ED6]">typical protein.</span>
             </h3>
             <p className="mt-4 text-[14px] leading-[1.7] text-[#F6F1EA]/65 max-w-lg">
-              We built Noble to be the beauty-forward protein we couldn't find on the
-              shelf. Here's how we compare.
+              We built Noble to be the beauty-forward protein we couldn&apos;t find on the
+              shelf. Here&apos;s how we compare.
             </p>
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-[#C8A876]/25">
+          <div className="reveal mt-10 overflow-hidden rounded-2xl border border-[#C8A876]/25" style={{ transitionDelay: "120ms" }}>
             <table className="w-full text-left">
               <thead>
                 <tr className="bg-[#F6F1EA]/[0.04]">
