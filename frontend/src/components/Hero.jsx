@@ -91,17 +91,17 @@ export default function Hero() {
             <Stat value="Low" label="Sugar" />
           </div>
 
-          {/* CTAs — renamed for honesty (product is not yet purchasable, only waitlist) */}
+          {/* CTAs — scroll to on-page sections (frontend-only site) */}
           <div
             className="reveal mt-10 flex flex-wrap items-center gap-6 md:gap-8"
             style={{ transitionDelay: "380ms" }}
           >
             <button
               data-testid="hero-shop-now-button"
-              onClick={() => scrollTo("signup")}
+              onClick={() => scrollTo("shop")}
               className="btn-pill lavender"
             >
-              Join the Waitlist — 15% Off
+              Explore the Ritual
             </button>
             <button
               data-testid="hero-learn-more-button"
