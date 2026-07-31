@@ -73,8 +73,8 @@ export default function Ingredients() {
             </p>
           </div>
 
-          <div className="reveal mt-10 overflow-hidden rounded-2xl border border-[#C8A876]/25" style={{ transitionDelay: "120ms" }}>
-            <table className="w-full text-left">
+          <div className="reveal mt-10 overflow-x-auto rounded-2xl border border-[#C8A876]/25" style={{ transitionDelay: "120ms" }}>
+            <table className="w-full min-w-[560px] text-left">
               <thead>
                 <tr className="bg-[#F6F1EA]/[0.04]">
                   <th className="py-4 md:py-5 px-4 md:px-8 text-[11px] tracking-[0.24em] uppercase text-[#F6F1EA]/55 font-medium">
