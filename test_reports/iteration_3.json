@@ -1,0 +1,35 @@
+{
+  "summary": "Iteration 3 (frontend-only) dependency/deployment cleanup verified. Live site at REACT_APP_BACKEND_URL renders the full landing page: landing-page testid visible, nav brand 'NOBLE' + all 5 nav links, hero headline 'Elevate Your Beauty Ritual', hero-social-proof contains '4.9' and '12,000+', CTAs labelled 'Explore the Ritual' / 'Learn More' and both smooth-scroll correctly (#shop rect top ~0 at scrollY 1243; #benefits rect top ~0 at scrollY 937). Counts verified: benefit-item x4, detailed-benefit x4, ingredient x6, comparison-table with both column headers + 8 rows, testimonial x3 (each 5 star svgs + avatar img), site-footer with NOBLE mark, 3 link columns, 2 social icons and '(c) 2026 Noble' line. All 8 images load (0 broken), product pouch alt = 'Noble Beauty Protein - Chocolate 500g pouch'. FAQ accordion works (clicking faq-question-1 / -2 reveals answer). Removed testids signup-section, signup-form, signup-email-input, exit-intent-modal, mobile-sticky-cta are ABSENT at top, mid and bottom scroll, on desktop and mobile. ZERO 4xx/5xx network responses, zero console errors/pageerrors, and no console reference to @tanstack/react-query, axios, @emergentbase, posthog, react-day-picker or date-fns. BACKEND-STOPPED TEST: with 'supervisorctl stop backend', a hard reload rendered every section (nav, hero, ribbon, detailed benefits, ingredients+comparison, testimonials, faq, footer), CTA scroll and FAQ toggle still worked, with 0 failed requests and 0 errors -> site is truly backend-independent. Backend restarted afterwards (/api/health = 200). Mobile 420x900: nav-menu-toggle visible, mobile-menu opens with exactly 5 links (Shop/Benefits/Ingredients/Reviews/FAQ), no horizontal page overflow (scrollWidth == clientWidth == 420). Independently re-ran production build (npx craco build): 'Compiled successfully', no warnings-as-errors, emitted /app/frontend/build/static/js/main.0a822b03.js + build/static/css/main.cedae797.css; build/index.html has title 'Noble - Beauty Protein' and 0 emergent/posthog references. node_modules confirmed free of axios/date-fns/react-day-picker/@tanstack.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Ingredients -> comparison table (mobile 420px)",
+        "issues": [
+          "Third column 'Typical Protein Powder' is clipped off-screen on mobile: table wrapper is 372px wide with overflow-hidden, while the header cell 'comparison-col-other' has bounding box x=334.8 width=220 (extends to ~555px). Mobile users see only the Noble column; the 'other' ticks/crosses and header are unreadable and there is no horizontal scroll affordance. Fix: add overflow-x-auto on the table wrapper (keep rounded corners) or stack/shorten column labels below md. Likely pre-existing from earlier iterations, not caused by the dependency cleanup."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Mobile comparison table: replace overflow-hidden with overflow-x-auto (or responsive column labels) so the 'Typical Protein Powder' column is reachable at <=768px.",
+    "Deployment config: /app/vercel.json uses buildCommand 'cd frontend && npm install && npm run build' with no root package.json and no installCommand, while /app/frontend/vercel.json also exists. Having both is ambiguous - prefer setting Vercel Root Directory to 'frontend' and keeping only frontend/vercel.json (outputDirectory 'build'), or add an explicit installCommand at root, to avoid Vercel's default install step failing on a missing root package.json."
+  ],
+  "critical_code_review_comments": [
+    "Faq.jsx keeps all faq-answer-* nodes mounted and hides them via max-height/opacity; collapsed answers are still exposed to assistive tech and to text search. Consider aria-hidden/hidden or unmounting closed panels.",
+    "Nav cart badge shows a hardcoded '0' with no cart behaviour and nav-account/nav-search are non-functional decorative buttons - acceptable for a static landing page but they are clickable no-ops (consider aria-labels / disabled semantics)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested (frontend-only request; /api/health spot-checked 200)", "frontend": "100% of the 17 requested checks passed"},
+  "seed_data_creation": "none",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Frontend is fully static and backend-independent (verified with backend supervisor stopped). package.json is minimal (react 19, react-dom, react-router-dom 7.15, lucide-react, sonner, react-scripts 5 + craco/tailwind dev deps) with npm 'overrides'; no axios/react-query/date-fns/react-day-picker/@emergentbase. Existing components: Nav, Hero, BenefitsRibbon, DetailedBenefits, Ingredients, Testimonials, Faq, Footer only - EmailSignup/StickyCta/ExitIntentModal files are deleted, so testids signup-*, exit-intent-*, mobile-sticky-cta will never appear again (previous iteration_2 tests referencing them are obsolete). Note when scripting Playwright here: page.goto(wait_until='networkidle') times out because of the CRA dev-server websocket - use domcontentloaded + explicit wait. Only open defect: mobile clipping of the comparison table's third column.",
+  "rca_of_the_issue": "Comparison table clipping: the wrapper div in Ingredients.jsx (line 76) uses 'overflow-hidden rounded-2xl'; the <table> has min content width from three cells with whitespace-nowrap headers, so at 420px viewport the third column overflows the 372px container and is clipped with no scroll. Everything else in the dependency-cleanup scope behaves correctly."
+}
